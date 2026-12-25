@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phase 2 - Offline Rule-Based Resume Screening Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">&#128270; Phase 2: Offline Rule-Based Chatbot</div>
+      <div class="mode-badge" id="modeBadge">OFFLINE &#183; NO API &#183; RULE-BASED</div>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Quick Actions</h2>
+        <p class="muted">Click any example to ask the bot:</p>
+        <div class="quick-list">
+          <button class="quick-btn" data-q="skills of Alice">skills of Alice</button>
+          <button class="quick-btn" data-q="is Alice eligible for J1">is Alice eligible for J1</button>
+          <button class="quick-btn" data-q="is Eve eligible for J1">is Eve eligible for J1</button>
+          <button class="quick-btn" data-q="experience of Bob">experience of Bob</button>
+          <button class="quick-btn" data-q="education of Diana">education of Diana</button>
+          <button class="quick-btn" data-q="location of Charlie">location of Charlie</button>
+          <button class="quick-btn" data-q="can Bob apply for J2">can Bob apply for J2</button>
+          <button class="quick-btn" data-q="compare Alice and Bob">compare Alice and Bob</button>
+          <button class="quick-btn" data-q="hire Alice for J1">hire Alice for J1</button>
+          <button class="quick-btn" data-q="list jobs">list jobs</button>
+          <button class="quick-btn" data-q="list candidates">list candidates</button>
+          <button class="quick-btn" data-q="why is Alice eligible for J1?">why is Alice eligible for J1?</button>
+        </div>
+
+        <div class="card">
+          <h3>About</h3>
+          <p class="small">This chatbot runs entirely offline using facts, first-order rules, and a hand-written inference engine (unify, forward chaining, backward chaining). No OpenAI/API keys, no internet required.</p>
+          <div class="stat-row">
+            <span class="stat-label">Facts</span>
+            <span class="stat-value" id="statFacts">-</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Rules</span>
+            <span class="stat-value" id="statRules">-</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Candidates</span>
+            <span class="stat-value" id="statCandidates">-</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Jobs</span>
+            <span class="stat-value" id="statJobs">-</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <div class="chat-header">
+          <h1>Resume Screening Assistant</h1>
+          <p class="subtitle">Ask about candidate eligibility, skills, experience, education, and job matches.</p>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">
+            <div class="bubble">Hi! I'm your <b>offline rule-based</b> resume screening assistant. Try asking: <i>"is Alice eligible for J1"</i> or <i>"skills of Bob"</i>.</div>
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="userInput" placeholder="Type your question (e.g. 'is Alice eligible for J1')..." autocomplete="off"/>
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+
+        <div id="status" class="status"></div>
+        <div id="error" class="error-msg"></div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      Phase 2 &#183; Rule-Based AI Bot &#183; Fully Offline &#183; No External API
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
